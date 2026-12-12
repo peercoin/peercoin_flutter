@@ -1,7 +1,17 @@
 include: package:flutter_lints/flutter.yaml
 analyzer:
+   errors:
+     # shortcut: Flutter 3.47 deprecated package:flutter/material.dart in favour of
+     # package:material_ui, but our deps (loader_overlay, theme_mode_handler,
+     # flutter_markdown, ...) still use flutter/material types, so migrating now
+     # breaks typing/theming. Re-enable once deps have migrated.
+     deprecated_member_use: ignore
    exclude:
      - lib/generated/**
+     - build/**
+     - android/**
+     - ios/**
+     - web/**
 
 linter:
   rules:
