@@ -1019,8 +1019,14 @@ class WalletProvider with ChangeNotifier {
   }) async {
     final openWallet = getSpecificCoinWallet(identifier);
     LoggerWrapper.logInfo('WalletProvider', 'putTx', '$address puttx: $tx');
-    final decodedTx = Transaction.fromHex(tx['hex']);
-    final isGenerated = decodedTx.isCoinBase || decodedTx.isCoinStake;
+    Transaction? decodedTx;
+    try {
+      decodedTx = Transaction.fromHex(tx['hex']);
+    } on InvalidTransaction {
+      //pre protocol v10 txs carry an nTime field coinlib can't parse; long mature
+    }
+    final isGenerated =
+        decodedTx != null && (decodedTx.isCoinBase || decodedTx.isCoinStake);
 
     //check if that tx is already in the db
     final txInWallet = openWallet.transactions;
@@ -1109,7 +1115,7 @@ class WalletProvider with ChangeNotifier {
         //scan for OP_RETURN messages
         //loop through outputs to find OP_RETURN outputs
 
-        for (final out in decodedTx.outputs) {
+        for (final out in decodedTx?.outputs ?? <Output>[]) {
           final script = Script.decompile(out.scriptPubKey);
 
           // Find OP_RETURN + push data

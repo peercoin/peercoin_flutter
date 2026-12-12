@@ -224,4 +224,84 @@ void main() async {
     expect(tx.confirmations, -1);
     expect(tx.rejectReason, reason);
   });
+
+  test('legacy entry without flag is classified on refresh', () async {
+    final generated = Transaction(
+      version: 3,
+      inputs: [
+        RawInput(
+          prevOut: OutPoint(Uint8List(32), 0xffffffff),
+          scriptSig: Uint8List.fromList([3, 9, 9, 9]),
+        ),
+      ],
+      outputs: [
+        Output.fromAddress(
+          BigInt.from(coinValue),
+          Address.fromString(address, Network.mainnet),
+        ),
+      ],
+    );
+    await putUtxos(generated, 1000);
+    await wallet.putTx(
+      identifier: walletName,
+      address: address,
+      tx: verboseTx(generated, 100),
+      notify: false,
+    );
+    final w = wallet.getSpecificCoinWallet(walletName);
+    // simulate an entry stored before the flag existed
+    for (final tx in w.transactions.where((t) => t.txid == generated.txid)) {
+      tx.isCoinbaseOrCoinstake = null;
+    }
+
+    await wallet.putTx(
+      identifier: walletName,
+      address: address,
+      tx: verboseTx(generated, 101),
+      notify: false,
+    );
+
+    expect(
+      w.transactions.firstWhere((t) => t.txid == generated.txid)
+          .isCoinbaseOrCoinstake,
+      isTrue,
+    );
+    expect(w.unconfirmedBalance, coinValue);
+  });
+
+  // Peercoin txs from before protocol v10 serialize an nTime field after the
+  // version, which coinlib can't parse. Those are long mature.
+  test('timestamped pre-v3 tx is recorded as not generated', () async {
+    final legacy = Transaction(
+      version: 1,
+      inputs: [
+        RawInput(
+          prevOut: OutPoint(Uint8List.fromList(List.filled(32, 5)), 0),
+          scriptSig: Uint8List(0),
+        ),
+      ],
+      outputs: [
+        Output.fromAddress(
+          BigInt.from(coinValue),
+          Address.fromString(address, Network.mainnet),
+        ),
+      ],
+    );
+    final hex = legacy.toHex();
+    final timestampedHex = '${hex.substring(0, 8)}00f1536a${hex.substring(8)}';
+    await putUtxos(legacy, 1000);
+
+    await wallet.putTx(
+      identifier: walletName,
+      address: address,
+      tx: {...verboseTx(legacy, 100000), 'hex': timestampedHex},
+      notify: false,
+    );
+
+    final tx = wallet
+        .getSpecificCoinWallet(walletName)
+        .transactions
+        .firstWhere((t) => t.txid == legacy.txid);
+    expect(tx.isCoinbaseOrCoinstake, isFalse);
+  });
 }
