@@ -1185,6 +1185,11 @@ class WalletProvider with ChangeNotifier {
   }
 
   /// Coinbase/coinstake outputs are not spendable before [maturity] confirmations
+  ///
+  /// shortcut: a UTXO whose tx is not stored yet counts as mature, so a new
+  /// coinbase/coinstake output is briefly selectable (about one server round
+  /// trip, until handleTx stores it). Accepted risk, see #325. Upgrade by
+  /// treating UTXOs with an unknown tx as unconfirmed if this shows up in reports.
   bool isUtxoImmature(CoinWallet wallet, WalletUtxo utxo, int maturity) {
     return wallet.transactions.any(
       (tx) =>
