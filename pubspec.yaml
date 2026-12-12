@@ -88,7 +88,7 @@ dependency_overrides:
   frosty_flutter:
     git:
       url: https://github.com/willyfromtheblock/frosty
-      ref: 16kb-align
+      ref: gradle-9
       path: frosty_flutter
 
 flutter_icons:
