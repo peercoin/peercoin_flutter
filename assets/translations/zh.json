@@ -164,8 +164,6 @@
     "setup_title": "欢迎",
     "setup_subtitle": "至点点币钱包",
     "setup_text1": "如果您已经创建了一个钱包，且您仍然有助记词，那么选择",
-    "about_translate": "您可以在点点币 weblate上帮助翻译该app。",
-    "about_go_weblate": "打开 Weblate",
     "addressbook_add_new": "添加新地址",
     "addressbook_bottom_bar_your_addresses": "您的地址",
     "addressbook_bottom_bar_sending_addresses": "发送地址",

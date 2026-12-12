@@ -1,6 +1,5 @@
 {
     "about_data_protection": "Ce logiciel protège vos données et votre vie privée au mieux de ses capacités.\nCette application stocke toutes les données nécessaires localement sur votre appareil.\nIl n’y a pas de logiciel d’analyse ou de publicité à l’intérieur.",
-    "about_translate": "Vous pouvez aider à traduire cette application dans le Peercoin Weblate.",
     "about_developers": "© $year Les développeurs peercoin_flutter",
     "about_license": "Sous licence AGPL-3.0",
     "about_free": "Ce logiciel est open source, gratuit et n’est livré avec aucune garantie que ce soit.\nUtilisation à vos risques et périls.",
@@ -15,7 +14,6 @@
     "paperwallet_step_2_text": "Scanner la clé privée",
     "paperwallet_success": "Portefeuille papier importé avec succès.\nLes transactions apparaîtront très bientôt.",
     "receive_website_description": "Vous pouvez acheter des Peercoin directement avec une carte de crédit (clients en dehors des USA seulement) ou via de nombreux échanges et services.",
-    "about_go_weblate": "Ouvrir Weblate",
     "about_send_mail": "Envoyer un Email",
     "add_coin_failed": "L'ajout d'un portefeuille a échoué !",
     "add_new_wallet": "Ajouter un portefeuille",
