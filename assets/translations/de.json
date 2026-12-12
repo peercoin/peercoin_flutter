@@ -360,5 +360,6 @@
     "app_settings_language_search": "Suche Sprache",
     "app_settings_wallet_order": "Wallet Reihenfolge",
     "app_settings_price_feed_search": "Sprachcode suchen",
-    "wallet_pop_menu_signing_transactions": "Transaktion signieren"
+    "wallet_pop_menu_signing_transactions": "Transaktion signieren",
+    "assemble_transaction_an_broadcast_success_snack": "Transaktion erfolgreich gesendet: $txId"
 }
