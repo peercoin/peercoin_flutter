@@ -47,8 +47,6 @@
     "store_description": "Gửi và nhận Peercoin, công ty tiên phong về Proof-of-Stake, trên điện thoại của bạn.\n\nGiữ cho seed ví của bạn luôn được bảo vệ.\nỨng dụng này chắc chắn không đi kèm với cam kết nào.\nHãy sử dụng cẩn trọng.\n\nCác tính năng:\n-Dựa trên giao thức electrum.\n-Gửi và nhận peercoin.\nSẵn sàng giao dịch sau khi cài đặt (không chờ đợi).\n-Ví Peercoin và ví testnet Peercoin.\n-Quản lý sách địa chỉ.\n-Nhập ví giấy.\n-Nhập và xuất khóa riêng tư (WIF).\n-Quản lý máy chủ.\n-Hỗ trợ đa ngôn ngữ.\n-Thông báo ngầm.\n\nCác giới hạn đã biết có thể được tìm thấy trong kho lưu trữ Github.",
     "about_foundation_button": "Tìm hiểu thêm về Peercoin Foundation",
     "about_help_or_feedback": "Bạn cần giúp đỡ hoặc muốn đóng góp ý kiến?",
-    "about_translate": "Bạn có thể hỗ trợ dịch ứng dụng này trong Peercoin Weblate.",
-    "about_go_weblate": "Mở Weblate",
     "about_send_mail": "Gửi Email",
     "about_illustrations": "Thiết lập hình ảnh minh họa nhờ sự hỗ trợ của",
     "add_coin_failed": "Thêm ví thất bại!",
