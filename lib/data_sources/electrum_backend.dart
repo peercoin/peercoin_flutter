@@ -276,7 +276,11 @@ class ElectrumBackend extends DataSource {
       } else if (idString.startsWith('paperwallet_')) {
         handlePaperWallet(id, result);
       } else if (idString.startsWith('broadcast_')) {
-        handleBroadcast(id, result ?? decoded['error']['code'].toString());
+        handleBroadcast(
+          id,
+          result ?? decoded['error']['code'].toString(),
+          decoded['error']?['message']?.toString() ?? '',
+        );
       } else if (idString == 'blocks') {
         handleBlock(result['height']);
       } else if (addresses[idString] != null) {
@@ -501,15 +505,15 @@ class ElectrumBackend extends DataSource {
     }
   }
 
-  void handleBroadcast(String id, String result) async {
+  void handleBroadcast(String id, String result, String error) async {
     var txId = id.replaceFirst('broadcast_', '');
     if (result == '1') {
       LoggerWrapper.logWarn(
         'ElectrumConnection',
         'handleBroadcast',
-        'tx rejected by server',
+        'tx rejected by server: $error',
       );
-      await walletProvider.updateRejected(coinName, txId);
+      await walletProvider.updateRejected(coinName, txId, error);
     } else if (txId != 'import') {
       await walletProvider.updateBroadcasted(coinName, txId);
     }

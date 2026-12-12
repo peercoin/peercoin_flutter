@@ -230,7 +230,14 @@ class WalletProvider with ChangeNotifier {
 
         for (final utxo in utxoPool) {
           if (utxo.value > 0) {
-            if (utxo.height > 0 ||
+            if (paperWalletUtxos == null &&
+                isUtxoImmature(openWallet, utxo, coin.coinbaseMaturity)) {
+              LoggerWrapper.logInfo(
+                'WalletProvider',
+                'buildTransaction',
+                'discarded inputTx: ${utxo.hash} (${utxo.value}) because immature coinbase/coinstake',
+              );
+            } else if (utxo.height > 0 ||
                 openWallet.transactions.firstWhereOrNull(
                       (tx) => tx.txid == utxo.hash && tx.direction == 'out',
                     ) !=
@@ -1012,6 +1019,14 @@ class WalletProvider with ChangeNotifier {
   }) async {
     final openWallet = getSpecificCoinWallet(identifier);
     LoggerWrapper.logInfo('WalletProvider', 'putTx', '$address puttx: $tx');
+    Transaction? decodedTx;
+    try {
+      decodedTx = Transaction.fromHex(tx['hex']);
+    } on InvalidTransaction {
+      //pre protocol v10 txs carry an nTime field coinlib can't parse; long mature
+    }
+    final isGenerated =
+        decodedTx != null && (decodedTx.isCoinBase || decodedTx.isCoinStake);
 
     //check if that tx is already in the db
     final txInWallet = openWallet.transactions;
@@ -1036,6 +1051,7 @@ class WalletProvider with ChangeNotifier {
           if (walletTx.broadCasted == false) {
             walletTx.newBroadcasted = true;
           }
+          walletTx.isCoinbaseOrCoinstake = isGenerated;
         }
       }
     }
@@ -1052,16 +1068,19 @@ class WalletProvider with ChangeNotifier {
           final asMap = vOut as Map;
           if (asMap['scriptPubKey']['type'] != 'nulldata') {
             //pre 0.12 backwards compatability
-            String addr;
+            String? addr;
             if (asMap['scriptPubKey']['addresses'].runtimeType == List) {
               addr = asMap['scriptPubKey']['addresses'][0];
             } else {
               addr = asMap['scriptPubKey']['address'];
             }
 
-            if (openWallet.addresses
-                    .firstWhereOrNull((element) => element.address == addr) !=
-                null) {
+            //addr is null for the empty first output of a coinstake
+            if (addr != null &&
+                openWallet.addresses.firstWhereOrNull(
+                      (element) => element.address == addr,
+                    ) !=
+                    null) {
               //address is ours, add new tx
               final int txValue = (vOut['value'] * decimalProduct).toInt();
 
@@ -1086,6 +1105,7 @@ class WalletProvider with ChangeNotifier {
                   confirmations: tx['confirmations'] ?? 0,
                   broadcastHex: '',
                   opReturn: '',
+                  isCoinbaseOrCoinstake: isGenerated,
                 ),
               );
             }
@@ -1095,7 +1115,7 @@ class WalletProvider with ChangeNotifier {
         //scan for OP_RETURN messages
         //loop through outputs to find OP_RETURN outputs
 
-        for (final out in Transaction.fromHex(tx['hex']).outputs) {
+        for (final out in decodedTx?.outputs ?? <Output>[]) {
           final script = Script.decompile(out.scriptPubKey);
 
           // Find OP_RETURN + push data
@@ -1155,8 +1175,28 @@ class WalletProvider with ChangeNotifier {
       }
     }
 
+    if (isGenerated) {
+      //maturity changes with confirmations
+      await updateWalletBalance(identifier);
+    }
+
     notifyListeners();
     await openWallet.save();
+  }
+
+  /// Coinbase/coinstake outputs are not spendable before [maturity] confirmations
+  ///
+  /// shortcut: a UTXO whose tx is not stored yet counts as mature, so a new
+  /// coinbase/coinstake output is briefly selectable (about one server round
+  /// trip, until handleTx stores it). Accepted risk, see #325. Upgrade by
+  /// treating UTXOs with an unknown tx as unconfirmed if this shows up in reports.
+  bool isUtxoImmature(CoinWallet wallet, WalletUtxo utxo, int maturity) {
+    return wallet.transactions.any(
+      (tx) =>
+          tx.txid == utxo.hash &&
+          tx.isCoinbaseOrCoinstake == true &&
+          tx.confirmations < maturity,
+    );
   }
 
   Future<void> putUtxos({
@@ -1355,14 +1395,16 @@ class WalletProvider with ChangeNotifier {
 
   Future<void> updateRejected(
     String identifier,
-    String txId,
-  ) async {
+    String txId, [
+    String reason = '',
+  ]) async {
     final openWallet = getSpecificCoinWallet(identifier);
     final tx = openWallet.transactions.firstWhereOrNull(
       (element) => element.txid == txId && element.confirmations != -1,
     );
     if (tx != null) {
       tx.newConfirmations = -1;
+      tx.rejectReason = reason;
 
       final lockedUtxos =
           openWallet.utxos.where((element) => element.height == -1);
@@ -1382,9 +1424,13 @@ class WalletProvider with ChangeNotifier {
 
     int balanceConfirmed = 0;
     int unconfirmedBalance = 0;
+    final maturity =
+        AvailableCoins.getSpecificCoin(identifier).coinbaseMaturity;
 
     for (final walletUtxo in openWallet.utxos) {
-      if (walletUtxo.height > 0 ||
+      if (isUtxoImmature(openWallet, walletUtxo, maturity)) {
+        unconfirmedBalance += walletUtxo.value;
+      } else if (walletUtxo.height > 0 ||
           openWallet.transactions.firstWhereOrNull(
                 (tx) => tx.txid == walletUtxo.hash && tx.direction == 'out',
               ) !=
