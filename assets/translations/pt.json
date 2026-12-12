@@ -46,8 +46,6 @@
     "about_data_protection": "Este software protege os seus dados e privacidade no melhor das suas capacidades.\nEsta aplicação armazena todos os dados necessários localmente no seu dispositivo.\nNão contém nenhum software de análise ou publicidade.",
     "about_developers": "© $year The peercoin_flutter Programadores",
     "about_help_or_feedback": "Precisa de ajuda ou quer dar feedback?",
-    "about_translate": "Pode ajudar em traduzir esta aplicação no Peercoin Weblate.",
-    "about_go_weblate": "Abrir Weblate",
     "addressbook_bottom_bar_sending_addresses": "A enviar endereços",
     "addressbook_dialog_remove_title": "Quer remover este endereço?",
     "app_settings_revealAuthButton": "Mostrar opções de autenticação",

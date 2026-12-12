@@ -1,5 +1,3 @@
-<a href="https://weblate.ppc.lol/engage/peercoin-flutter/">
-<img src="https://weblate.ppc.lol/widgets/peercoin-flutter/-/translations/svg-badge.svg" alt="Übersetzungsstatus" /></a>
 [![Codemagic build status](https://api.codemagic.io/apps/61012a37d885ed7a8c3e8b25/61012a37d885ed7a8c3e8b24/status_badge.svg)](https://codemagic.io/apps/61012a37d885ed7a8c3e8b25/61012a37d885ed7a8c3e8b24/latest_build)
 [![Static analysis and unit tests](https://github.com/peercoin/peercoin_flutter/actions/workflows/static_analysis_and_unit_test.yml/badge.svg)](https://github.com/peercoin/peercoin_flutter/actions/workflows/static_analysis_and_unit_test.yml)
 [![Release Drafter](https://github.com/peercoin/peercoin_flutter/actions/workflows/release-drafter.yml/badge.svg)](https://github.com/peercoin/peercoin_flutter/actions)
@@ -32,9 +30,8 @@ You can also sign up for our open beta testing here:
 
 ## Help Translate
 
-<a href="https://weblate.ppc.lol/engage/peercoin-flutter/">
-<img src="https://weblate.ppc.lol/widgets/peercoin-flutter/-/translations/multi-auto.svg" alt="Translation status" />
-</a>
+Translations live in [`assets/translations/`](assets/translations/), one JSON file per locale.
+To add or improve a translation, edit the matching file (use `en.json` as reference) and open a pull request.
 
 ## Known Limitations
 

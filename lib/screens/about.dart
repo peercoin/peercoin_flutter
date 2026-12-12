@@ -201,16 +201,16 @@ class _AboutScreenState extends State<AboutScreen> {
                       const SizedBox(height: 10),
                       Text(
                         AppLocalizations.instance.translate(
-                          'about_translate',
+                          'about_translate_github',
                         ),
                       ),
                       TextButton(
                         onPressed: () async => _launchURL(
-                          'https://weblate.ppc.lol',
+                          'https://github.com/peercoin/peercoin_flutter/tree/main/assets/translations',
                         ),
                         child: Text(
                           AppLocalizations.instance.translate(
-                            'about_go_weblate',
+                            'about_go_github',
                           ),
                           textAlign: TextAlign.center,
                         ),
