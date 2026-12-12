@@ -1,3 +1,10 @@
+### **1.4.9** (2026-12-12)
+
+- Fix wallet trying to spend immature coinbase and coinstake outputs (now shown as unconfirmed balance)
+- Show the server's rejection reason for rejected transactions
+- Import remaining translations
+- Dependency updates
+
 ### **1.4.8** (2026-07-22)
 
 - Target Android 16 (API level 36)
