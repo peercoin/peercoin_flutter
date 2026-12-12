@@ -29,13 +29,15 @@ class WalletTransactionAdapter extends TypeAdapter<WalletTransaction> {
       broadcastHex: fields[8] as String,
       confirmations: (fields[6] as num).toInt(),
       opReturn: fields[9] == null ? '' : fields[9] as String,
+      isCoinbaseOrCoinstake: fields[11] as bool?,
+      rejectReason: fields[12] == null ? '' : fields[12] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, WalletTransaction obj) {
     writer
-      ..writeByte(11)
+      ..writeByte(13)
       ..writeByte(0)
       ..write(obj.txid)
       ..writeByte(1)
@@ -57,7 +59,11 @@ class WalletTransactionAdapter extends TypeAdapter<WalletTransaction> {
       ..writeByte(9)
       ..write(obj.opReturn)
       ..writeByte(10)
-      ..write(obj.recipients);
+      ..write(obj.recipients)
+      ..writeByte(11)
+      ..write(obj.isCoinbaseOrCoinstake)
+      ..writeByte(12)
+      ..write(obj.rejectReason);
   }
 
   @override

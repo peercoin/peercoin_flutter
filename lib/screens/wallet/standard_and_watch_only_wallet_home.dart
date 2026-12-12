@@ -280,11 +280,19 @@ class _WalletHomeState extends State<StandardAndWatchOnlyWalletHomeScreen>
         );
         _latestBlock = _connectionProvider.latestBlock;
 
+        final maturity = AvailableCoins.getSpecificCoin(
+          _wallet.name,
+        ).coinbaseMaturity;
         var unconfirmedTx = _walletTransactions.where(
           (element) =>
-              element.confirmations < 6 &&
-              element.confirmations != -1 &&
-              element.timestamp != -1,
+              (element.confirmations < 6 &&
+                  element.confirmations != -1 &&
+                  element.timestamp != -1) ||
+              // immature coinbase/coinstake, or stored before that flag existed
+              _wallet.utxos.any((utxo) => utxo.hash == element.txid) &&
+                  (element.isCoinbaseOrCoinstake == null ||
+                      element.isCoinbaseOrCoinstake == true &&
+                          element.confirmations < maturity),
         );
         for (var element in unconfirmedTx) {
           LoggerWrapper.logInfo(

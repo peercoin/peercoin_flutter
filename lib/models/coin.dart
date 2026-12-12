@@ -19,6 +19,7 @@ class Coin {
   final List electrumServers;
   final List<(String, int)> marismaServers;
   final int opreturnSize;
+  final int coinbaseMaturity;
 
   Coin({
     required this.name,
@@ -39,5 +40,6 @@ class Coin {
     required this.electrumServers,
     required this.marismaServers,
     required this.opreturnSize,
+    required this.coinbaseMaturity,
   });
 }

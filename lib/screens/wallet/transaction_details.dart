@@ -135,6 +135,8 @@ class TransactionDetails extends StatelessWidget {
                         ? AppLocalizations.instance.translate('tx_rejected')
                         : tx.confirmations.toString(),
                   ),
+                  if (tx.confirmations == -1 && tx.rejectReason.isNotEmpty)
+                    SelectableText(tx.rejectReason),
                 ],
               ),
               tx.opReturn.isNotEmpty

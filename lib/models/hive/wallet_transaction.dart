@@ -25,6 +25,11 @@ class WalletTransaction extends HiveObject {
   String opReturn = '';
   @HiveField(10, defaultValue: {})
   Map<String, int> recipients = {};
+  // null: not determined yet (stored before this flag existed)
+  @HiveField(11)
+  bool? isCoinbaseOrCoinstake;
+  @HiveField(12, defaultValue: '')
+  String rejectReason = '';
 
   WalletTransaction({
     required this.txid,
@@ -38,6 +43,8 @@ class WalletTransaction extends HiveObject {
     required this.broadcastHex,
     required this.confirmations,
     required this.opReturn,
+    this.isCoinbaseOrCoinstake,
+    this.rejectReason = '',
   });
 
   set newTimestamp(int newTime) {
