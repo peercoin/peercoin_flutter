@@ -656,8 +656,8 @@ packages:
     dependency: "direct main"
     description:
       path: frosty_flutter
-      ref: "16kb-align"
-      resolved-ref: f0fcf84d26adb1dddc33b3c644e456ece7bf7278
+      ref: gradle-9
+      resolved-ref: c3514ba9f01052ff9543598a3dcf9c07855f0141
       url: "https://github.com/willyfromtheblock/frosty"
     source: git
     version: "2.0.2"

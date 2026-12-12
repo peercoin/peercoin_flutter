@@ -10,6 +10,15 @@ subprojects {
     project.buildDir = "${rootProject.buildDir}/${project.name}"
 }
 subprojects {
+    // AGP 9 rejects plugins compiled against an older SDK than their AndroidX deps
+    // (e.g. flutter_keyboard_visibility via flutter_typeahead is still on android-31).
+    afterEvaluate { p ->
+        if (p.plugins.hasPlugin("com.android.library") && p.android.compileSdkVersion.substring(8).toInteger() < 34) {
+            p.android.compileSdkVersion 34
+        }
+    }
+}
+subprojects {
     project.evaluationDependsOn(':app')
 }
 
