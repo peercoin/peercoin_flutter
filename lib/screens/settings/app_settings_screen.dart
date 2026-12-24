@@ -88,112 +88,116 @@ class _AppSettingsScreenState extends State<AppSettingsScreen> {
           ),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Align(
-          child: PeerContainer(
-            noSpacers: true,
-            child: Column(
-              children: [
-                ...availableSettings.keys.map(
-                  (key) {
-                    return ListTile(
-                      onTap: () => Navigator.of(context).pushNamed(
-                        availableSettings[key]!,
-                      ),
-                      title: Text(
-                        AppLocalizations.instance.translate(key),
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      trailing: Icon(
-                        Icons.arrow_forward_ios_rounded,
-                        size: 16,
-                        color: Theme.of(context).colorScheme.secondary,
-                      ),
-                    );
-                  },
-                ),
-                ExpansionTile(
-                  title: Text(
-                    AppLocalizations.instance.translate('app_settings_seed'),
-                    style: Theme.of(context).textTheme.titleLarge,
+      // edge-to-edge (Android 15+): keep last tile clear of system nav bar
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Align(
+            child: PeerContainer(
+              noSpacers: true,
+              child: Column(
+                children: [
+                  ...availableSettings.keys.map(
+                    (key) {
+                      return ListTile(
+                        onTap: () => Navigator.of(context).pushNamed(
+                          availableSettings[key]!,
+                        ),
+                        title: Text(
+                          AppLocalizations.instance.translate(key),
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        trailing: Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                          color: Theme.of(context).colorScheme.secondary,
+                        ),
+                      );
+                    },
                   ),
-                  childrenPadding: const EdgeInsets.all(10),
-                  children: [
-                    _seedPhrase == ''
-                        ? PeerButton(
-                            action: () =>
-                                revealSeedPhrase(_settings.biometricsAllowed),
-                            text: AppLocalizations.instance
-                                .translate('app_settings_revealSeedButton'),
-                          )
-                        : Column(
-                            children: [
-                              const SizedBox(height: 20),
-                              DoubleTabToClipboard(
-                                withHintText: true,
-                                clipBoardData: _seedPhrase,
-                                child: SelectableText(
-                                  _seedPhrase,
-                                  textAlign: TextAlign.center,
-                                ),
-                              ),
-                              const SizedBox(height: 20),
-                              if (!kIsWeb)
-                                PeerButton(
-                                  action: () => ShareWrapper.share(
-                                    context: context,
-                                    message: _seedPhrase,
-                                  ),
-                                  text: AppLocalizations.instance
-                                      .translate('app_settings_shareseed'),
-                                ),
-                            ],
-                          ),
-                  ],
-                ),
-                if (!kIsWeb)
                   ExpansionTile(
                     title: Text(
-                      AppLocalizations.instance.translate('app_settings_logs'),
+                      AppLocalizations.instance.translate('app_settings_seed'),
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     childrenPadding: const EdgeInsets.all(10),
                     children: [
-                      Text(
-                        AppLocalizations.instance
-                            .translate('app_settings_description'),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 20),
-                      PeerButton(
-                        text: AppLocalizations.instance
-                            .translate('app_settings_logs_export'),
-                        action: () => LoggerWrapper.exportLogs(),
-                      ),
+                      _seedPhrase == ''
+                          ? PeerButton(
+                              action: () =>
+                                  revealSeedPhrase(_settings.biometricsAllowed),
+                              text: AppLocalizations.instance
+                                  .translate('app_settings_revealSeedButton'),
+                            )
+                          : Column(
+                              children: [
+                                const SizedBox(height: 20),
+                                DoubleTabToClipboard(
+                                  withHintText: true,
+                                  clipBoardData: _seedPhrase,
+                                  child: SelectableText(
+                                    _seedPhrase,
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                                const SizedBox(height: 20),
+                                if (!kIsWeb)
+                                  PeerButton(
+                                    action: () => ShareWrapper.share(
+                                      context: context,
+                                      message: _seedPhrase,
+                                    ),
+                                    text: AppLocalizations.instance
+                                        .translate('app_settings_shareseed'),
+                                  ),
+                              ],
+                            ),
                     ],
                   ),
-                if (!kIsWeb)
-                  if (Platform.isIOS)
+                  if (!kIsWeb)
                     ExpansionTile(
                       title: Text(
                         AppLocalizations.instance
-                            .translate('app_settings_delete'),
+                            .translate('app_settings_logs'),
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                       childrenPadding: const EdgeInsets.all(10),
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Text(
-                            AppLocalizations.instance
-                                .translate('app_settings_delete_description'),
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 16),
-                          ),
+                        Text(
+                          AppLocalizations.instance
+                              .translate('app_settings_description'),
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 20),
+                        PeerButton(
+                          text: AppLocalizations.instance
+                              .translate('app_settings_logs_export'),
+                          action: () => LoggerWrapper.exportLogs(),
                         ),
                       ],
                     ),
-              ],
+                  if (!kIsWeb)
+                    if (Platform.isIOS)
+                      ExpansionTile(
+                        title: Text(
+                          AppLocalizations.instance
+                              .translate('app_settings_delete'),
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        childrenPadding: const EdgeInsets.all(10),
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Text(
+                              AppLocalizations.instance
+                                  .translate('app_settings_delete_description'),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: 16),
+                            ),
+                          ),
+                        ],
+                      ),
+                ],
+              ),
             ),
           ),
         ),

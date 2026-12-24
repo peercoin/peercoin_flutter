@@ -1,3 +1,9 @@
+### **1.4.10** (2026-12-25)
+
+- Fix background sync not running in release builds
+- Fix debug log export button hidden behind the system navigation bar
+- Update to Flutter 3.50 / Gradle 9
+
 ### **1.4.9** (2026-12-12)
 
 - Fix wallet trying to spend immature coinbase and coinstake outputs (now shown as unconfirmed balance)

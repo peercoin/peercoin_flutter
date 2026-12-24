@@ -33,6 +33,8 @@ import 'app_localizations.dart';
 import 'logger_wrapper.dart';
 import 'notification.dart';
 
+// class itself must be annotated too, else AOT headless lookup fails
+@pragma('vm:entry-point')
 class BackgroundSync {
   @pragma('vm:entry-point')
   static void backgroundFetchHeadlessTask(HeadlessEvent task) async {
