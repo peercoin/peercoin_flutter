@@ -2,7 +2,6 @@
 
 - Fix background sync not running in release builds
 - Fix debug log export button hidden behind the system navigation bar
-- Update to Flutter 3.50 / Gradle 9
 
 ### **1.4.9** (2026-12-12)
 
@@ -10,6 +9,7 @@
 - Show the server's rejection reason for rejected transactions
 - Import remaining translations
 - Dependency updates
+- Update to Flutter 3.50 / Gradle 9
 
 ### **1.4.8** (2026-07-22)
 
